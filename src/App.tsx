@@ -10,6 +10,7 @@ import {
 
 import Welcome from "../Welcome";
 import PasswordGate from "./PasswordGate";
+import StoryTimeline from "./StoryTimeline";
 
 function getCountdown() {
   const target = new Date(
@@ -178,7 +179,6 @@ export default function App() {
 
         {/* Main hero content */}
         <div className="hero-content">
-          {/* Animated heart universe */}
           <motion.div
             className="heart-universe"
             initial={{ opacity: 0, scale: 0.5 }}
@@ -320,39 +320,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Our universe section */}
-      <section
-        className="universe-section"
-        id="our-universe"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-        >
-          <span className="section-kicker">
-            A WORLD OF OUR OWN
-          </span>
-
-          <h2>
-            Our story deserves its own universe.
-          </h2>
-
-          <p>
-            Every memory, every little moment, every promise —
-            I've saved a place for them here.
-          </p>
-
-          <div className="coming-soon">
-            <Sparkles size={20} />
-            <span>
-              Something beautiful is waiting to unfold...
-            </span>
-            <Heart size={18} />
-          </div>
-        </motion.div>
-      </section>
+      {/* Our story timeline */}
+      <StoryTimeline />
     </main>
   );
 }
