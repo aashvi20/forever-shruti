@@ -1026,3 +1026,147 @@ button {
   }
 }
 
+/* ===== CINEMATIC ANNIVERSARY COUNTDOWN ===== */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(105, 39, 103, 0.34), transparent 43%),
+    radial-gradient(ellipse at 15% 80%, rgba(70, 39, 110, 0.22), transparent 42%),
+    linear-gradient(145deg, #080611, #160b20 55%, #090612);
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  color: rgba(255, 151, 207, 0.52);
+  filter: drop-shadow(0 0 12px rgba(255, 115, 192, 0.55));
+  pointer-events: none;
+}
+
+.hero-content,
+.top-label,
+.anniversary-countdown,
+.hero-footer {
+  z-index: 1;
+}
+
+.countdown-values {
+  gap: 13px;
+  perspective: 800px;
+}
+
+.countdown-unit {
+  position: relative;
+  min-width: 68px;
+  min-height: 78px;
+  justify-content: center;
+  padding: 12px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 170, 225, 0.28);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.025)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.24),
+    0 0 22px rgba(211, 106, 190, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.countdown-unit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 205, 240, 0.75),
+    transparent
+  );
+}
+
+.countdown-unit:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 183, 230, 0.65);
+  box-shadow: 0 10px 30px rgba(199, 88, 174, 0.2);
+}
+
+.countdown-unit strong {
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  color: #ffe5f7;
+  text-shadow: 0 0 18px rgba(255, 174, 224, 0.35);
+}
+
+.countdown-unit small {
+  color: #d6afd4;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.countdown-heading {
+  color: #f0c7e9;
+  text-shadow: 0 0 14px rgba(233, 158, 217, 0.3);
+}
+
+.anniversary-date {
+  color: #f2bce1;
+  letter-spacing: 5px;
+  text-shadow: 0 0 16px rgba(239, 152, 212, 0.3);
+}
+
+.heart-core {
+  box-shadow:
+    0 0 35px rgba(255, 85, 185, 0.55),
+    0 0 100px rgba(191, 75, 255, 0.35),
+    inset 0 0 20px rgba(255,255,255,.18);
+}
+
+@media (max-width: 600px) {
+  .countdown-values {
+    gap: 7px;
+  }
+
+  .countdown-unit {
+    min-width: 59px;
+    min-height: 70px;
+    padding: 9px 5px;
+    border-radius: 12px;
+  }
+
+  .countdown-unit strong {
+    font-size: 23px;
+  }
+
+  .countdown-unit small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-heading {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-hearts {
+    display: none;
+  }
+}
+
