@@ -640,3 +640,182 @@ button {
     animation: none;
   }
   }
+
+/* ===== PREMIUM PASSWORD EXPERIENCE ===== */
+
+.password-content {
+  max-width: 500px;
+}
+
+.password-lock-orbit {
+  margin: 25px 0 22px;
+}
+
+.password-lock-ring {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  color: #f4c5e6;
+  border: 1px solid rgba(245, 190, 230, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(190, 104, 171, 0.24),
+    rgba(255, 255, 255, 0.025)
+  );
+  box-shadow:
+    0 0 25px rgba(219, 126, 198, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.04);
+}
+
+.password-form {
+  width: 100%;
+  max-width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 5px;
+}
+
+.password-label {
+  margin: 0 0 11px 7px;
+  color: #d9b6d8;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-align: left;
+}
+
+.password-input-shell {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  border: 1px solid rgba(225, 170, 225, 0.28);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.password-input-shell:focus-within {
+  border-color: rgba(242, 165, 218, 0.85);
+  background: rgba(255, 255, 255, 0.085);
+  box-shadow:
+    0 0 0 4px rgba(219, 126, 198, 0.09),
+    0 0 30px rgba(219, 126, 198, 0.2);
+}
+
+.password-field-lock {
+  flex-shrink: 0;
+  color: #dca8d4;
+}
+
+.password-input-shell input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: none;
+  outline: none;
+  color: #fff2fb;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.password-input-shell input::placeholder {
+  color: #a999b2;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.password-visibility {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 8px;
+  border: none;
+  color: #cba9d0;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.password-visibility:hover {
+  color: #fff0fb;
+  transform: scale(1.1);
+}
+
+.password-input-shell.has-error {
+  border-color: rgba(255, 110, 150, 0.85);
+  box-shadow: 0 0 20px rgba(255, 80, 130, 0.12);
+}
+
+.password-error-slot {
+  min-height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-error {
+  color: #ffabc9;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.password-submit {
+  width: 100%;
+  min-height: 57px;
+  margin-top: 5px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #75446e, #a45c89, #7952a0);
+  box-shadow:
+    0 8px 30px rgba(174, 91, 143, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.password-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: #c69bbd;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.password-hint svg {
+  color: #ee9bc7;
+}
+
+@media (max-width: 480px) {
+  .password-content {
+    padding: 0 4px;
+  }
+
+  .password-form {
+    max-width: 340px;
+  }
+
+  .password-input-shell {
+    min-height: 57px;
+    border-radius: 15px;
+  }
+
+  .password-submit {
+    min-height: 54px;
+    font-size: 9px;
+  }
+  }
+  
