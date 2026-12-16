@@ -1,18 +1,35 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Heart, Sparkles, ArrowDown, Stars } from "lucide-react";
-import Welcome from "./Welcome";
+import {
+  Heart,
+  Sparkles,
+  ArrowDown,
+  Stars,
+} from "lucide-react";
+
+import Welcome from "../Welcome";
 
 function getCountdown() {
-  const target = new Date("2026-12-20T00:00:00+05:30").getTime();
+  const target = new Date(
+    "2026-12-20T00:00:00+05:30"
+  ).getTime();
+
   const difference = Math.max(0, target - Date.now());
 
   return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / (1000 * 60)) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
+    days: Math.floor(
+      difference / (1000 * 60 * 60 * 24)
+    ),
+    hours: Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    ),
+    minutes: Math.floor(
+      (difference / (1000 * 60)) % 60
+    ),
+    seconds: Math.floor(
+      (difference / 1000) % 60
+    ),
   };
 }
 
@@ -42,10 +59,14 @@ export default function App() {
     });
   };
 
-  return showWelcome ? (
-    <Welcome onEnter={() => setShowWelcome(false)} />
-  ) : (
-      <main className="forever-app">
+  if (showWelcome) {
+    return (
+      <Welcome onEnter={() => setShowWelcome(false)} />
+    );
+  }
+
+  return (
+    <main className="forever-app">
       <section className="hero">
         <div className="cosmic-glow glow-one" />
         <div className="cosmic-glow glow-two" />
@@ -61,7 +82,10 @@ export default function App() {
                 width: star.size,
                 height: star.size,
               }}
-              animate={{ opacity: [0.2, 1, 0.2], scale: [1, 1.7, 1] }}
+              animate={{
+                opacity: [0.2, 1, 0.2],
+                scale: [1, 1.7, 1],
+              }}
               transition={{
                 duration: 3 + star.delay,
                 repeat: Infinity,
@@ -92,20 +116,38 @@ export default function App() {
             <motion.div
               className="orbit orbit-one"
               animate={{ rotate: 360 }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              transition={{
+                duration: 18,
+                repeat: Infinity,
+                ease: "linear",
+              }}
             />
+
             <motion.div
               className="orbit orbit-two"
               animate={{ rotate: -360 }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              transition={{
+                duration: 25,
+                repeat: Infinity,
+                ease: "linear",
+              }}
             />
+
             <motion.div
               className="heart-core"
               animate={{ scale: [1, 1.12, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+              }}
             >
-              <Heart size={54} fill="currentColor" strokeWidth={1} />
+              <Heart
+                size={54}
+                fill="currentColor"
+                strokeWidth={1}
+              />
             </motion.div>
+
             <span className="orbit-dot dot-one" />
             <span className="orbit-dot dot-two" />
             <span className="orbit-dot dot-three" />
@@ -123,7 +165,10 @@ export default function App() {
           <motion.h1
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 1.1 }}
+            transition={{
+              delay: 0.9,
+              duration: 1.1,
+            }}
           >
             For you, <span>Shruti.</span>
           </motion.h1>
@@ -132,7 +177,10 @@ export default function App() {
             className="hero-description"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 1 }}
+            transition={{
+              delay: 1.3,
+              duration: 1,
+            }}
           >
             If I could create a universe, every star would tell
             a story about you. And every story would end with us.
@@ -159,8 +207,10 @@ export default function App() {
           transition={{ delay: 2 }}
         >
           <span className="countdown-heading">
-            <Stars size={14} /> COUNTING DOWN TO OUR SPECIAL DAY
+            <Stars size={14} />
+            COUNTING DOWN TO OUR SPECIAL DAY
           </span>
+
           <div className="countdown-values">
             {[
               ["DAYS", countdown.days],
@@ -169,12 +219,17 @@ export default function App() {
               ["SECONDS", countdown.seconds],
             ].map(([label, value]) => (
               <div className="countdown-unit" key={label}>
-                <strong>{String(value).padStart(2, "0")}</strong>
+                <strong>
+                  {String(value).padStart(2, "0")}
+                </strong>
                 <small>{label}</small>
               </div>
             ))}
           </div>
-          <span className="anniversary-date">20 · 12 · 2026</span>
+
+          <span className="anniversary-date">
+            20 · 12 · 2026
+          </span>
         </motion.div>
 
         <div className="hero-footer">
@@ -182,27 +237,38 @@ export default function App() {
         </div>
       </section>
 
-      <section className="universe-section" id="our-universe">
+      <section
+        className="universe-section"
+        id="our-universe"
+      >
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <span className="section-kicker">A WORLD OF OUR OWN</span>
-          <h2>Our story deserves its own universe.</h2>
+          <span className="section-kicker">
+            A WORLD OF OUR OWN
+          </span>
+
+          <h2>
+            Our story deserves its own universe.
+          </h2>
+
           <p>
             Every memory, every little moment, every promise —
             I've saved a place for them here.
           </p>
+
           <div className="coming-soon">
             <Sparkles size={20} />
-            <span>Something beautiful is waiting to unfold...</span>
+            <span>
+              Something beautiful is waiting to unfold...
+            </span>
             <Heart size={18} />
           </div>
         </motion.div>
       </section>
     </main>
-   );
+  );
 }
-                                     
