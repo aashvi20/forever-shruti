@@ -819,3 +819,66 @@ button {
   }
   }
   
+/* ===== DARK GLASS PASSWORD INPUT OVERRIDE ===== */
+
+.password-input-shell {
+  background: linear-gradient(
+    135deg,
+    rgba(39, 24, 51, 0.96),
+    rgba(24, 17, 39, 0.96)
+  ) !important;
+  border: 1px solid rgba(218, 151, 219, 0.48) !important;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 8px 30px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(194, 104, 194, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.password-input-shell:focus-within {
+  background: linear-gradient(
+    135deg,
+    rgba(53, 29, 62, 0.98),
+    rgba(31, 20, 49, 0.98)
+  ) !important;
+  border-color: #e8a9df !important;
+  box-shadow:
+    0 0 0 3px rgba(220, 143, 210, 0.12),
+    0 0 28px rgba(220, 143, 210, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+.password-input-shell input,
+.password-input-shell input:focus,
+.password-input-shell input:active {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #fff0fb !important;
+  -webkit-text-fill-color: #fff0fb !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  caret-color: #f3a9dd;
+}
+
+.password-input-shell input:-webkit-autofill,
+.password-input-shell input:-webkit-autofill:hover,
+.password-input-shell input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff0fb !important;
+  -webkit-box-shadow: 0 0 0 1000px #291b35 inset !important;
+  transition: background-color 9999s ease-out;
+}
+
+.password-input-shell input::placeholder {
+  color: #a995b4 !important;
+  opacity: 1;
+}
+
+.password-field-lock,
+.password-visibility {
+  color: #e5b3df !important;
+    }
+
