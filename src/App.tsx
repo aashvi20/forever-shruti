@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, Sparkles, ArrowDown, Stars } from "lucide-react";
+import Welcome from "./Welcome";
 
 function getCountdown() {
   const target = new Date("2026-12-20T00:00:00+05:30").getTime();
@@ -25,6 +26,7 @@ const stars = Array.from({ length: 45 }, (_, i) => ({
 
 export default function App() {
   const [countdown, setCountdown] = useState(getCountdown());
+  const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -40,8 +42,10 @@ export default function App() {
     });
   };
 
-  return (
-    <main className="forever-app">
+  return showWelcome ? (
+    <Welcome onEnter={() => setShowWelcome(false)} />
+  ) : (
+      <main className="forever-app">
       <section className="hero">
         <div className="cosmic-glow glow-one" />
         <div className="cosmic-glow glow-two" />
