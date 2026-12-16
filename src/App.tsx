@@ -66,7 +66,7 @@ export default function App() {
   }, []);
 
   const scrollToNext = () => {
-    document.getElementById("our-universe")?.scrollIntoView({
+    document.getElementById("our-story")?.scrollIntoView({
       behavior: "smooth",
     });
   };
