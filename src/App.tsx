@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import Welcome from "../Welcome";
+import PasswordGate from "./PasswordGate";
 
 function getCountdown() {
   const target = new Date(
@@ -44,6 +45,7 @@ const stars = Array.from({ length: 45 }, (_, i) => ({
 export default function App() {
   const [countdown, setCountdown] = useState(getCountdown());
   const [showWelcome, setShowWelcome] = useState(true);
+  const [showPasswordGate, setShowPasswordGate] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -60,10 +62,21 @@ export default function App() {
   };
 
   if (showWelcome) {
-    return (
-      <Welcome onEnter={() => setShowWelcome(false)} />
-    );
-  }
+  return (
+    <Welcome
+      onEnter={() => {
+        setShowWelcome(false);
+        setShowPasswordGate(true);
+      }}
+    />
+  );
+}
+
+if (showPasswordGate) {
+  return (
+    <PasswordGate onUnlock={() => setShowPasswordGate(false)} />
+  );
+}
 
   return (
     <main className="forever-app">
